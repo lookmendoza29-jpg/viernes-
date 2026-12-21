@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Viernes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07121f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&display=swap">
+<style>
+:root{--bg:#eef3f8;--fg:#10202f;--mute:#5a6b7c;--acc:#d9620b;--line:#c5d1dd;--card:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07121f;--fg:#e8eff6;--mute:#8da2b5;--acc:#ffa43a;--line:#1d3349;--card:#0d1c2d}}
+:root[data-theme="dark"]{--bg:#07121f;--fg:#e8eff6;--mute:#8da2b5;--acc:#ffa43a;--line:#1d3349;--card:#0d1c2d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px 18px 32px}
+h1{font:700 2.1rem/1 Rajdhani,system-ui,sans-serif;letter-spacing:.14em;margin:6px 0 0}
+.sub{color:var(--mute);margin:4px 0 0;text-align:center;max-width:34ch}
+.orb{position:relative;width:min(62vw,250px);aspect-ratio:1;margin:28px 0 14px;border:0;background:none;padding:0;cursor:pointer;color:var(--acc)}
+.orb i{position:absolute;inset:0;border-radius:50%;border:2px solid currentColor;opacity:.9}
+.orb i:nth-child(2){inset:12%;border-style:dashed;opacity:.5}
+.orb i:nth-child(3){inset:26%;opacity:.7}
+.orb b{position:absolute;inset:38%;border-radius:50%;background:currentColor;opacity:.85;display:grid;place-items:center;color:var(--bg);font:700 .8rem Rajdhani,sans-serif;letter-spacing:.1em}
+.orb.on i:nth-child(1){animation:pulse 1.8s ease-in-out infinite}
+.orb.on i:nth-child(2){animation:spin 14s linear infinite}
+.orb.on b{animation:pulse 1.8s ease-in-out infinite}
+.orb.talk i:nth-child(3){animation:pulse .6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06);opacity:.4}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.orb *{animation:none!important}}
+.orb:focus-visible{outline:3px solid var(--acc);outline-offset:8px;border-radius:50%}
+#st{min-height:1.6em;font-weight:600;text-align:center}
+.say{display:flex;gap:8px;width:100%;max-width:440px;margin:12px 0}
+.say input{flex:1;min-width:0;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit}
+.say button,.chip{padding:12px 16px;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:var(--bg);font:700 1rem Rajdhani,sans-serif;letter-spacing:.06em;cursor:pointer}
+#log{width:100%;max-width:440px;display:flex;flex-direction:column;gap:8px;margin:4px 0 18px}
+#log div{padding:10px 12px;border-left:3px solid var(--line);background:var(--card);border-radius:0 8px 8px 0;overflow-wrap:anywhere}
+#log .v{border-color:var(--acc)}
+#log a{color:var(--acc);font-weight:700}
+details{width:100%;max-width:440px;border-top:1px solid var(--line);padding-top:12px;color:var(--mute)}
+summary{cursor:pointer;color:var(--fg);font-weight:600}
+details ul{padding-left:18px;margin:8px 0}
+details code{color:var(--fg)}
+</style>
+</head>
+<body>
+<h1>VIERNES</h1>
+<p class="sub">Toca el círculo y di “Viernes” seguido de lo que necesites. Busca en internet y usa tu ubicación.</p>
+<button class="orb" id="orb" aria-label="Activar o desactivar a Viernes"><i></i><i></i><i></i><b id="lbl">OFF</b></button>
+<div id="st" aria-live="polite">Apagada</div>
+<div class="say"><input id="txt" placeholder="O escríbele: abre Spotify" autocomplete="off"><button id="go">Enviar</button></div>
+<div id="log"></div>
+<details>
+<summary>Qué puedes decirle</summary>
+<ul>
+<li><code>Viernes, qué hora es</code> / <code>qué día es hoy</code></li>
+<li><code>Viernes, pon Bad Bunny en Spotify</code></li>
+<li><code>Viernes, abre Gmail</code>, <code>Instagram</code>, <code>Facebook</code>, <code>Roblox</code>, <code>Free Fire</code></li>
+<li><code>Viernes, busca recetas de tacos en Google</code></li>
+<li><code>Viernes, qué clima hace</code> / <code>clima en Tokio</code></li>
+<li><code>Viernes, qué es Free Fire</code> / <code>quién fue Messi</code></li>
+<li><code>Viernes, noticias de México</code> / <code>qué pasa en Japón</code></li>
+<li><code>Viernes, resultado del Barcelona</code></li>
+<li><code>Viernes, dónde estoy</code> / <code>busca pizzerías cerca de mí</code></li>
+<li><code>Viernes, silencio</code> para que deje de hablar</li>
+</ul>
+<p>Viernes no guarda contraseñas ni historial. Tu ubicación solo se usa cuando la pides (clima, dónde estás, cerca de mí) y no se guarda. Para responder consulta Wikipedia, Open-Meteo y Google; lo demás lo abre en tu navegador. Funciona con la pantalla encendida y esta página abierta.</p>
+</details>
+<script>
+const $=id=>document.getElementById(id);
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const NAME="Levi";
+let rec,on=false,awakeUntil=0,speaking=false,voice,lock;
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const pick=()=>{const v=speechSynthesis.getVoices().filter(x=>/^es/i.test(x.lang));voice=v.find(x=>/male|jorge|diego|pablo|raul|enrique/i.test(x.name))||v.find(x=>/MX|US|419/i.test(x.lang))||v[0]};
+if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
+function log(t,cls,link){const d=document.createElement('div');if(cls)d.className=cls;d.textContent=t;if(link){d.append(' ');const a=document.createElement('a');a.href=link.url;a.target='_blank';a.rel='noopener';a.textContent='Toca para abrir '+link.name;d.append(a)}$('log').prepend(d);while($('log').children.length>8)$('log').lastChild.remove()}
+function status(t){$('st').textContent=t}
+function say(t,cls){log(t,'v');if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='es-MX';if(voice)u.voice=voice;u.pitch=.7;u.rate=.95;speaking=true;$('orb').classList.add('talk');u.onend=u.onerror=()=>{speaking=false;$('orb').classList.remove('talk')};speechSynthesis.speak(u)}
+function openApp(name,url){log('Abriendo '+name,'v',{name,url});say('Abriendo '+name);let w=null;try{w=window.open(url,'_blank')}catch(e){}}
+const APPS=[
+ [/spotify/,'Spotify','https://open.spotify.com'],
+ [/gmail|correo/,'Gmail','https://mail.google.com/mail/u/0/#inbox'],
+ [/instagram|insta/,'Instagram','https://www.instagram.com'],
+ [/facebook|face/,'Facebook','https://www.facebook.com'],
+ [/roblox/,'Roblox','https://www.roblox.com'],
+ [/free ?fire/,'Free Fire','intent://#Intent;package=com.dts.freefireth;end'],
+ [/google/,'Google','https://www.google.com']
+];
+function run(raw){
+ const c=norm(raw).replace(/[.,!?¿¡]/g,'').trim();
+ if(!c){say('Dime, '+NAME+'.');awakeUntil=Date.now()+8000;status('Te escucho…');return}
+ log('Tú: '+raw);
+ if(/(silencio|callate|para|detente|basta)/.test(c)&&c.split(' ').length<3){speechSynthesis.cancel();status('Listo');return}
+ if(/hora/.test(c)){say('Son las '+new Date().toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'}));return}
+ if(/(que dia|fecha|dia es hoy)/.test(c)){say('Hoy es '+new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'}));return}
+ let t;
+ if(/(clima|temperatura|pronostico|llover|llueve|va a llover|hace frio|hace calor)/.test(c)){t=c.match(/\ben ([a-z ]+)$/);weather(t?t[1]:'');return}
+ if(/(donde estoy|mi ubicacion)/.test(c)){whereAmI();return}
+ if(/cerca de (mi|aqui)/.test(c)){near(c.replace(/\b(cerca de (mi|aqui)|busca|buscame|donde hay|hay|un|una|el|la)\b/g,'').trim()||'lugares');return}
+ if(/(noticias|que pasa en|que esta pasando|situacion (de|en))/.test(c)){t=c.replace(/^.*?(noticias (de|sobre)|noticias|que pasa en|que esta pasando en|situacion (de|en))\s*/,'').trim()||'hoy';openApp('Google Noticias','https://news.google.com/search?hl=es-419&q='+encodeURIComponent(t));return}
+ if(/(resultado|marcador|quien gano|quien va ganando|cuando juega|tabla de posiciones)/.test(c)){google(c);return}
+ t=c.match(/^(?:que es|que son|quien es|quien fue|quienes son|cuentame de|cuentame sobre|hablame de|dime sobre|explicame|informacion (?:de|sobre))\s+(?:el |la |los |las )?(.+)$/);
+ if(t){wiki(t[1]);return}
+ let m=c.match(/(?:busca|buscar|investiga)\s+(.+?)(?:\s+en google)?$/);
+ if(m&&!/spotify/.test(c)){openApp('Google','https://www.google.com/search?q='+encodeURIComponent(m[1]));return}
+ m=c.match(/(?:pon|poner|pone|reproduce|reproducir|toca|escuchar|escuchemos)\s+(?:la cancion |la musica de |musica de |algo de )?(.+?)(?:\s+en spotify)?$/);
+ if(m&&!/abre|abrir/.test(c)){openApp('Spotify','https://open.spotify.com/search/'+encodeURIComponent(m[1]));return}
+ for(const [re,name,url] of APPS){if(re.test(c)){openApp(name,url);return}}
+ if(/(hola|buenas|que tal)/.test(c)){greet();return}
+ if(/(gracias)/.test(c)){say('Para eso estoy, '+NAME+'.');return}
+ wiki(c);
+}
+
+let loc;
+function getLoc(){return loc?Promise.resolve(loc):new Promise((ok,no)=>{if(!navigator.geolocation)return no();navigator.geolocation.getCurrentPosition(p=>{loc={lat:p.coords.latitude,lon:p.coords.longitude};ok(loc)},no,{timeout:10000})})}
+async function jget(u){const r=await fetch(u);if(!r.ok)throw 0;return r.json()}
+async function city(l){try{const d=await jget('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+l.lat+'&longitude='+l.lon+'&localityLanguage=es');return [d.city||d.locality,d.countryName].filter(Boolean).join(', ')}catch(e){return ''}}
+const WC={0:'despejado',1:'casi despejado',2:'parcialmente nublado',3:'nublado',45:'niebla',48:'niebla',51:'llovizna',53:'llovizna',55:'llovizna',61:'lluvia ligera',63:'lluvia',65:'lluvia fuerte',71:'nieve',73:'nieve',75:'nieve fuerte',80:'chubascos',81:'chubascos',82:'chubascos fuertes',95:'tormenta',96:'tormenta',99:'tormenta'};
+async function weather(place){
+ try{let l,name;
+  if(place){const g=await jget('https://geocoding-api.open-meteo.com/v1/search?count=1&language=es&name='+encodeURIComponent(place));if(!g.results)return say('No encontré '+place+'.');l={lat:g.results[0].latitude,lon:g.results[0].longitude};name=g.results[0].name}
+  else{l=await getLoc();name=await city(l)||'tu zona'}
+  const d=(await jget('https://api.open-meteo.com/v1/forecast?latitude='+l.lat+'&longitude='+l.lon+'&current=temperature_2m,apparent_temperature,weather_code&timezone=auto')).current;
+  say('En '+name+' hay '+Math.round(d.temperature_2m)+' grados, con sensación de '+Math.round(d.apparent_temperature)+'. Condición: '+(WC[d.weather_code]||'variable')+'.')
+ }catch(e){say(place?'No pude consultar el clima.':'No pude obtener tu ubicación. Revisa el permiso de ubicación del navegador.')}}
+function google(q){openApp('Google','https://www.google.com/search?q='+encodeURIComponent(q))}
+async function wiki(q){
+ try{const s=await jget('https://es.wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=1&srsearch='+encodeURIComponent(q));
+  const t=s.query.search[0]&&s.query.search[0].title;if(!t)throw 0;
+  const d=await jget('https://es.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t));
+  const x=(d.extract||'').split(/(?<=\.)\s/).slice(0,2).join(' ');if(!x)throw 0;
+  say(x);log('Más sobre '+t+':','v',{name:'Wikipedia',url:d.content_urls.desktop.page})
+ }catch(e){google(q)}}
+async function whereAmI(){try{const l=await getLoc();say('Estás en '+(await city(l)||'una zona que no pude identificar')+'.')}catch(e){say('No pude obtener tu ubicación. Revisa el permiso de ubicación del navegador.')}}
+async function near(q){try{const l=await getLoc();openApp('Google Maps','https://www.google.com/maps/search/'+encodeURIComponent(q)+'/@'+l.lat+','+l.lon+',15z')}catch(e){say('No pude obtener tu ubicación.')}}
+function greet(){const h=new Date().getHours();say((h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches')+', '+NAME+'. A tus órdenes.')}
+function handle(text){
+ const n=norm(text),i=n.indexOf('viernes');
+ if(i>=0){run(n.slice(i+7).replace(/^[\s,.]+/,''))}
+ else if(Date.now()<awakeUntil){awakeUntil=0;run(n)}
+}
+function setUI(v){on=v;$('orb').classList.toggle('on',v);$('lbl').textContent=v?'ON':'OFF';status(v?'Escuchando… di “Viernes”':'Apagada')}
+async function start(){
+ if(!SR){log('Este navegador no tiene reconocimiento de voz. Abre esta página en Chrome o Safari, o escribe tus órdenes abajo.');return}
+ rec=new SR();rec.lang='es-MX';rec.continuous=true;rec.interimResults=false;
+ rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal&&!speaking)handle(e.results[i][0].transcript)}};
+ rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){setUI(false);log('Permiso de micrófono denegado. Actívalo en los ajustes del navegador.')}};
+ rec.onend=()=>{if(on)setTimeout(()=>{try{rec.start()}catch(e){}},250)};
+ try{rec.start();setUI(true);greet()}catch(e){log('No pude abrir el micrófono.')}
+ try{lock=await navigator.wakeLock.request('screen')}catch(e){}
+}
+function stop(){on=false;try{rec.stop()}catch(e){}try{lock&&lock.release()}catch(e){}speechSynthesis.cancel();setUI(false)}
+$('orb').onclick=()=>on?stop():start();
+const send=()=>{const v=$('txt').value.trim();if(v){$('txt').value='';run(v.replace(/^viernes[\s,]*/i,''))}};
+$('go').onclick=send;$('txt').onkeydown=e=>{if(e.key==='Enter')send()};
+</script>
+</body>
+</html>
